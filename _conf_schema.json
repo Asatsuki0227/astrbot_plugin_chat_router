@@ -1,0 +1,88 @@
+{
+  "enabled": {
+    "type": "bool",
+    "description": "启用分流",
+    "hint": "关闭后所有会话都使用 AstrBot 原本的人格和模型配置。",
+    "default": true
+  },
+  "routes": {
+    "type": "template_list",
+    "description": "分流规则（按顺序匹配，第一条命中生效）",
+    "hint": "平台留空=不限；用户/群 ID 用逗号或空格分隔，留空=不限；人格、提供商、模型留空=不修改该项。",
+    "default": [],
+    "templates": {
+      "route": {
+        "name": "分流规则",
+        "display_item": "name",
+        "items": {
+          "name": {
+            "type": "string",
+            "description": "规则名",
+            "default": "新规则"
+          },
+          "platforms": {
+            "type": "string",
+            "description": "平台过滤",
+            "hint": "填平台实例 ID 或适配器名，如 my-qq、aiocqhttp；留空=所有平台。",
+            "default": ""
+          },
+          "chat_type": {
+            "type": "string",
+            "description": "会话类型",
+            "options": ["any", "private", "group"],
+            "labels": ["不限", "私聊", "群聊"],
+            "default": "any"
+          },
+          "user_ids": {
+            "type": "string",
+            "description": "发送者 ID 过滤",
+            "hint": "例如 10001；多个用逗号分隔；留空=不限。",
+            "default": ""
+          },
+          "group_ids": {
+            "type": "string",
+            "description": "群号过滤",
+            "hint": "只在群聊生效；多个用逗号分隔；留空=不限。",
+            "default": ""
+          },
+          "admin_only": {
+            "type": "bool",
+            "description": "仅管理员",
+            "hint": "开启后只有 AstrBot 管理员触发时才匹配本条规则。",
+            "default": false
+          },
+          "persona_id": {
+            "type": "string",
+            "description": "切换人格 ID",
+            "hint": "填 AstrBot 人格页面里的人格 ID；留空=保持原人设。人格不存在时会尝试从插件 personas/<人格ID>.md 自动创建。",
+            "default": ""
+          },
+          "provider_id": {
+            "type": "string",
+            "description": "切换提供商 ID",
+            "hint": "填 AstrBot 提供商 ID；留空=不切换。私聊走独立模型就填这里。",
+            "default": ""
+          },
+          "model": {
+            "type": "string",
+            "description": "指定模型名",
+            "hint": "可选。填了会覆盖所选提供商的默认模型；只填 model 不填 provider_id 则覆盖当前提供商的模型。",
+            "default": ""
+          }
+        }
+      }
+    }
+  },
+  "auto_create_persona": {
+    "type": "bool",
+    "description": "自动创建缺失人格",
+    "hint": "规则里的人设 ID 不存在时，从插件 personas/<人格ID>.md 读取内容并创建人格。已存在的人格不会被覆盖。",
+    "default": true
+  },
+  "log_routing": {
+    "type": "bool",
+    "description": "输出分流日志",
+    "hint": "开启后每次命中规则会写日志，方便排查目标人格是否生效。",
+    "default": false
+  }
+}

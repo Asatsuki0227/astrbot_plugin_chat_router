@@ -1,0 +1,7 @@
+name: astrbot_plugin_chat_router
+display_name: 聊天分流（私聊人格）
+desc: 按平台/私聊/群聊/用户分流，自动切换 AstrBot 人格与提供商/模型。
+version: 1.0.0
+author: Asatsuki0227
+repo: https://github.com/Asatsuki0227/astrbot_plugin_chat_router
+main: main.py

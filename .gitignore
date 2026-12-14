@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+tests/_tmp/
+*.zip
+
+# 本地人格文件，按需放入，个人人设不进仓库
+personas/*.md
+personas/*.txt
+!personas/README.md
